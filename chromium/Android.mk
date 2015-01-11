@@ -18,6 +18,12 @@
 
 LOCAL_PATH := $(call my-dir)
 CHROMIUM_PATH := external/chromium_org
+CHROMIUM_BIN_PATH := external/chromium_org-bin
+
+# Compile libwebviewchromium_plat_support and libwebviewchromium_loader.so
+# only on branches on which the chromium binary project is not present.
+
+ifeq (,$(wildcard $(CHROMIUM_BIN_PATH)))
 
 # Native support library (libwebviewchromium_plat_support.so) - does NOT link
 # any native chromium code.
@@ -73,6 +79,7 @@ LOCAL_MODULE_TAGS := optional
 
 include $(BUILD_SHARED_LIBRARY)
 
+endif
 
 # Include the makefile for the main package unless we are using a prebuilt.
 ifneq ($(PRODUCT_PREBUILT_WEBVIEWCHROMIUM),yes)
